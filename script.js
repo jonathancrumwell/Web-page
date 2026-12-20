@@ -44,12 +44,13 @@ const addBtn = document.querySelector(".add-btn");
 const wishBtn = document.querySelector(".add-wishlist");
 const PRODUCT_ID = "maren-lounge-chair";
 
-//Local storage can be blocked (private mode etc) so every access is guarded
+//localStorage is a browser feature that lets websites save small pieces of data on the users device 
+//Unlike ordinary variables that are lost when you reload the page.
 //The load helper
 function load(key, fallback){
   try{
     const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
+    return raw ? JSON.parse(raw) : fallback; //This is called the tenary operator. Its pattern is "condition ? valueIfTrue : valueIfFalse"
   } catch {
     return fallback;
   }
